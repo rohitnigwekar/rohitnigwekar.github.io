@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — What's Expiring?</title>
+  <meta name="description" content="Privacy Policy for What's Expiring? (com.rohitnigwekar.expirycheck), an offline-first household food expiry tracker for Android." />
+  <style>
+    :root {
+      --bg: #0D0F1A;
+      --surface: #151828;
+      --card: #1C1F31;
+      --border: #252840;
+      --primary: #7C6FF7;
+      --secondary: #00C2A0;
+      --text: #F1F3FF;
+      --muted: #9DA3C4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(124, 111, 247, 0.18), rgba(0, 194, 160, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      background: rgba(0, 194, 160, 0.12);
+      border: 1px solid rgba(0, 194, 160, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .meta {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    li:last-child { margin-bottom: 0; }
+    strong { color: #FFFFFF; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--secondary);
+    }
+    a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Privacy Policy</span>
+      <h1>What's Expiring?</h1>
+      <p class="meta">
+        Package: <code>com.rohitnigwekar.expirycheck</code> &nbsp;&bull;&nbsp;
+        Developer: Rohit Nigwekar &nbsp;&bull;&nbsp;
+        Effective Date: December 18, 2026
+      </p>
+    </header>
+
+    <section>
+      <h2>Overview</h2>
+      <p>
+        <strong>What's Expiring?</strong> is an offline-first household food expiry tracker designed with privacy by default.
+        Your pantry inventory, local user profiles, and product photos stay strictly on your Android device.
+      </p>
+    </section>
+
+    <section>
+      <h2>1. Data Stored on Your Device</h2>
+      <p>All user-created data is stored <strong>locally on your device only</strong> and is never uploaded to developer servers:</p>
+      <ul>
+        <li><strong>Local Profiles:</strong> Usernames and salted <code>PBKDF2-HMAC-SHA256</code> password hashes are stored in a local Room SQLite database on your device.</li>
+        <li><strong>Inventory Items &amp; Photos:</strong> Item names, categories, expiry dates, quantities, storage locations, and optional compressed product thumbnails are stored locally in the app's private storage.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Permissions Used</h2>
+      <ul>
+        <li><strong>Camera (<code>CAMERA</code>):</strong> Used only when you open the product scanner to capture product photos for on-device text recognition and item categorization via Google ML Kit. Product photos and recognized text are processed locally on your device and are not uploaded to external servers.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used only to display local daily reminders for expiring items and reschedule local background checks after a device restart.</li>
+        <li><strong>Network Access (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Included transitively by Google ML Kit / Google Play Services solely to download or update the on-device text recognition model and send limited technical ML Kit SDK diagnostics as described below. The app itself does not connect to any developer backend or cloud storage.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Third-Party SDKs &amp; Data Sharing</h2>
+      <ul>
+        <li><strong>Google ML Kit (Text Recognition &amp; Image Labeling):</strong> Product scanning runs <strong>on-device</strong>. Photos, labels, and extracted text stay on your device. Google Play Services / ML Kit may collect limited technical SDK diagnostics and usage metrics (such as API latency, model initialization status, error codes, device/app version metadata, and per-installation diagnostic identifiers — encrypted in transit via HTTPS) to maintain model delivery and reliability, governed by <a href="https://developers.google.com/ml-kit/terms" rel="noopener noreferrer" target="_blank">Google's ML Kit Terms &amp; Privacy</a>.</li>
+        <li><strong>No Ads or Tracking:</strong> We do <strong>not</strong> display advertisements, do <strong>not</strong> request the Android Advertising ID (<code>AD_ID</code>), do <strong>not</strong> include third-party analytics or ad networks, and do <strong>not</strong> sell or share your personal data or inventory data with third parties.</li>
+      </ul>
+    </section>
+
+    <section id="deletion">
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>
+        Your data remains stored locally on your device for as long as you keep it. You can delete individual items anytime,
+        or permanently delete your local profile along with all associated inventory items and saved photos inside the app via
+        <strong>Settings &rarr; Delete Account &amp; Data</strong>, or by uninstalling the app.
+      </p>
+      <p>
+        Because all accounts and inventory records are stored strictly offline on your device (with no cloud account on our servers),
+        there is no remote account data to delete outside your device. If you have any questions about data removal, contact us below.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Children's Privacy</h2>
+      <p>
+        <strong>What's Expiring?</strong> is intended for general household audiences and is not directed to children under 13.
+        We do not knowingly collect personal information from children.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        If we update this Privacy Policy, we will post the revised version on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Contact</h2>
+      <p>
+        If you have questions or privacy requests regarding <strong>What's Expiring?</strong>, please contact:
+      </p>
+      <ul>
+        <li><strong>Developer:</strong> Rohit Nigwekar</li>
+        <li><strong>Support Email:</strong> <a href="mailto:roytechmate@gmail.com">roytechmate@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 Rohit Nigwekar &mdash; What's Expiring?
+    </footer>
+  </main>
+</body>
+</html>
